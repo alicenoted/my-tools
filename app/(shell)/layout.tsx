@@ -1,0 +1,31 @@
+import type { Metadata, Viewport } from "next";
+import Shell from "./Shell";
+import "../globals.css";
+
+export const metadata: Metadata = {
+  title: {
+    default: "我的項目",
+    template: "%s｜我的項目",
+  },
+  description: "個人小工具集合：Todo、專案優先順序、離職 Checklist 等",
+};
+
+export const viewport: Viewport = {
+  width: "device-width",
+  initialScale: 1,
+  maximumScale: 1,
+};
+
+export default function ShellLayout({
+  children,
+}: Readonly<{
+  children: React.ReactNode;
+}>) {
+  return (
+    <html lang="zh-Hant">
+      <body className="overflow-hidden">
+        <Shell>{children}</Shell>
+      </body>
+    </html>
+  );
+}

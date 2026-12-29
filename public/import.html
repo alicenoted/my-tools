@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>搬資料：新網站</title>
+<link rel="stylesheet" href="/design-system/warm-journal/tokens.css">
+<style>
+body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.7 "Noto Sans TC",system-ui,sans-serif}
+main{max-width:520px;margin:0 auto;padding:40px 20px}
+h1{font-size:24px;margin:0 0 12px}
+button{font:inherit;font-weight:700;padding:12px 20px;border:0;border-radius:8px;background:var(--forest);color:var(--paper);cursor:pointer}
+a{color:inherit}
+</style>
+</head>
+<body>
+<main>
+  <h1>把待辦放進新網站</h1>
+  <p id="msg" role="status">正在等舊網站把資料傳過來…</p>
+  <button id="go" type="button" hidden>放進新網站</button>
+  <p id="links" hidden><a href="/todo">打開我的 Todo</a>　<a href="/todo-classic">打開舊版待辦</a></p>
+</main>
+<script>
+"use strict";
+const OLD_ORIGIN = "https://photo-ai-demo.vercel.app";
+const ITEMS = "todo-app:items:v1", INBOX = "todo-app:inbox:v1", CLASSIC = "mytodo.v1";
+const msg = document.getElementById("msg"), go = document.getElementById("go");
+let incoming = null;
+
+const okList = v => Array.isArray(v) ? v.filter(x => x && typeof x === "object" && typeof x.id === "string") : [];
+
+// 讀不懂新網站現有的資料時要停下來，不能當成空的蓋掉
+function current(key, empty) {
+  const raw = localStorage.getItem(key);
+  return raw ? JSON.parse(raw) : empty;
+}
+// 新網站已經有的那筆保留不動，只補上沒有的
+function merge(mine, theirs) {
+  const ids = new Set(mine.map(x => x.id));
+  const added = theirs.filter(x => !ids.has(x.id));
+  return { list: mine.concat(added), added: added.length };
+}
+
+window.addEventListener("message", e => {
+  if (e.origin !== OLD_ORIGIN || e.source !== window.opener) return;
+  if (!e.data || e.data.type !== "my-tools-import") return;
+  const todos = okList(e.data.todos), classic = okList(e.data.classic);
+  const inbox = typeof e.data.inbox === "string" ? e.data.inbox : "";
+  incoming = { todos, classic, inbox };
+  if (!todos.length && !classic.length && !inbox.trim()) {
+    msg.textContent = "舊網站在這個瀏覽器裡沒有待辦資料，不用搬。";
+    return;
+  }
+  msg.textContent = `收到：我的 Todo ${todos.length} 筆、舊版待辦 ${classic.length} 筆${inbox.trim() ? "、收件匣文字" : ""}。`;
+  go.hidden = false;
+});
+
+go.addEventListener("click", () => {
+  try {
+    const nowTodos = current(ITEMS, []), nowClassic = current(CLASSIC, { tasks: [] });
+    if (!Array.isArray(nowTodos) || !Array.isArray(nowClassic.tasks)) throw new Error("format");
+    const a = merge(nowTodos, incoming.todos), b = merge(nowClassic.tasks, incoming.classic);
+    const inbox = localStorage.getItem(INBOX) || "";
+    localStorage.setItem(ITEMS, JSON.stringify(a.list));
+    localStorage.setItem(CLASSIC, JSON.stringify({ ...nowClassic, tasks: b.list }));
+    if (incoming.inbox.trim() && !inbox.includes(incoming.inbox.trim())) {
+      localStorage.setItem(INBOX, inbox.trim() ? inbox + "\n" + incoming.inbox : incoming.inbox);
+    }
+    msg.textContent = `完成。新增：我的 Todo ${a.added} 筆、舊版待辦 ${b.added} 筆。舊網站的資料還留著。如果新網站的待辦已經開在別的分頁，請重新整理那一頁。`;
+    go.hidden = true;
+    document.getElementById("links").hidden = false;
+  } catch {
+    msg.textContent = "沒有搬成功，舊網站的資料沒有變動。請把這個畫面截圖給 Claude。";
+  }
+});
+
+if (window.opener) window.opener.postMessage({ type: "my-tools-import-ready" }, OLD_ORIGIN);
+else msg.textContent = "請從舊網站的搬資料頁面打開這裡：" + OLD_ORIGIN + "/move.html";
+</script>
+</body>
+</html>
