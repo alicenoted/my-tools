@@ -7,7 +7,7 @@ export default function Home() {
       <header className="mb-6">
         <h1 className="text-2xl font-bold sm:text-3xl">我的項目</h1>
         <p className="mt-1 text-sm opacity-60">
-          點名稱在這個視窗切換（切走再回來，畫面會保留原狀）；點 ↗ 另開新分頁。二手拍和塔羅是外部網站，會直接開新分頁。
+          點名稱在這個視窗切換（切走再回來，畫面會保留原狀）；點 ↗ 另開新分頁。二手拍是外部網站，會直接開新分頁。
         </p>
       </header>
       <ul className="divide-y divide-black/10 border-y border-black/10 dark:divide-white/10 dark:border-white/10">

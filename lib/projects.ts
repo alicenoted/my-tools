@@ -62,14 +62,6 @@ export const PROJECTS: Project[] = [
     externalHref: "https://photo-ai-demo.vercel.app/photo",
     status: "ready",
   },
-  {
-    slug: "tarot",
-    emoji: "🔮",
-    title: "塔羅",
-    description: "塔羅與雷諾曼牌陣解讀",
-    externalHref: "https://alicenoted.github.io/tarot-app-advance/",
-    status: "ready",
-  },
 ];
 
 export function findProject(slug: string): Project | undefined {

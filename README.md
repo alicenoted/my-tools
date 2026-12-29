@@ -10,7 +10,6 @@
 | `/priority` | 專案優先順序（可自訂類別分欄排序、跨裝置同步，不用密語） | `public/apps/priority/`，見 [docs/priority.md](docs/priority.md) |
 | `/exit-checklist` | 離職 Checklist（需設定 KV 與 `APP_PASSPHRASE`） | `public/apps/exit-checklist/`，見 [docs/exit-checklist.md](docs/exit-checklist.md) |
 | ↗ | 二手拍上架（外部網站，開新分頁；repo：[alicenoted/photo-ai-demo](https://github.com/alicenoted/photo-ai-demo)） | https://photo-ai-demo.vercel.app/photo |
-| ↗ | 塔羅（外部網站，開新分頁） | https://alicenoted.github.io/tarot-app-advance/ |
 
 📦 **儲藏室清空計畫**：見 [docs/declutter-plan.md](docs/declutter-plan.md)
 

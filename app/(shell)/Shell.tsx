@@ -5,7 +5,7 @@
 // - 打開過的站內項目會一直留在 DOM 裡（切走時只是隱藏），切回來畫面與輸入都還在。
 // - 側邊欄標示：● 背景保留中、轉圈 = 背景執行中（項目頁用 postMessage 回報）；
 //   滑鼠移上去可按 ✕ 關閉該頁，釋放並清掉標記。
-// - 外部項目（例如塔羅）不嵌入，點了直接開新分頁。
+// - 外部項目（例如二手拍）不嵌入，點了直接開新分頁。
 
 import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";

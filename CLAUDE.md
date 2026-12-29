@@ -23,7 +23,7 @@
 - 只說「待辦」或「todo」：預設是「我的 Todo」，提到上面舊版的線索才是舊版。
 - 說「全部」「每個工具」「整體風格」：指所有站內工具；設計規則見 `docs/design-system.md`。
 
-不在這個 repo：二手拍／照片上架與 LINE Bot（`alicenoted/photo-ai-demo`）、塔羅（`alicenoted/tarot-app-advance`）、開發筆記 Chrome 擴充功能（`alicenoted/dev-journal-extension`）。講到這些時，直接說明並協助切換到該 repo。
+不在這個 repo：二手拍／照片上架與 LINE Bot（`alicenoted/photo-ai-demo`）、開發筆記 Chrome 擴充功能（`alicenoted/dev-journal-extension`）。講到這些時，直接說明並協助切換到該 repo。
 
 ## 維護
 
