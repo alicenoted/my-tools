@@ -37,7 +37,7 @@
 
 ### 設定（只要做一次，約 3 分鐘）
 
-1. Vercel 的 `photo-ai-demo` 專案頁 → **Storage** 分頁 → **Create Database** → 選 **Upstash for Redis**（或 KV）。
+1. Vercel 的 `my-tools` 專案頁 → **Storage** 分頁 → **Create Database** → 選 **Upstash for Redis**（或 KV）。
 2. 建立後點 **Connect** 連到這個專案，會自動加上 `KV_REST_API_URL`、`KV_REST_API_TOKEN`。
 3. 回 **Deployments**，對最新一筆 **Redeploy**。
 

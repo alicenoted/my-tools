@@ -26,8 +26,8 @@
 
 這個 app 已經放在主網站裡：
 
-- 有側邊欄的版本：`https://photo-ai-demo.vercel.app/todo-classic`
-- 單獨開啟（可加入主畫面）：`https://photo-ai-demo.vercel.app/apps/todo-classic/index.html`
+- 有側邊欄的版本：`https://my-tools-amber-pi.vercel.app/todo-classic`
+- 單獨開啟（可加入主畫面）：`https://my-tools-amber-pi.vercel.app/apps/todo-classic/index.html`
 
 要在 iPhone 桌面放一個圖示：
 

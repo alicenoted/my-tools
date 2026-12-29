@@ -12,12 +12,12 @@
 
 ---
 
-## 啟用步驟（在現有的 photo-ai-demo Vercel 專案上設定，約 5 分鐘）
+## 啟用步驟（在現有的 my-tools Vercel 專案上設定，約 5 分鐘）
 
 這個 Checklist 已經跟主網站一起部署，不用另外開 Vercel 專案，只要補上資料庫與密語。
 
 ### 1. 建立資料庫（Vercel KV）
-1. Vercel 的 `photo-ai-demo` 專案頁 → **Storage** 分頁 → **Create Database** → 選 **Upstash for Redis**（或 KV）。
+1. Vercel 的 `my-tools` 專案頁 → **Storage** 分頁 → **Create Database** → 選 **Upstash for Redis**（或 KV）。
 2. 建立後點 **Connect** 連到這個專案。
 3. 連接後會自動把 `KV_REST_API_URL`、`KV_REST_API_TOKEN`
    （或 `UPSTASH_REDIS_REST_URL` / `UPSTASH_REDIS_REST_TOKEN`）寫進環境變數。
@@ -28,7 +28,7 @@
 3. 回 **Deployments**，對最新一筆 **Redeploy**，讓環境變數生效。
 
 ### 3. 開始用
-- 打開 `https://photo-ai-demo.vercel.app/exit-checklist`，輸入密語即可。
+- 打開 `https://my-tools-amber-pi.vercel.app/exit-checklist`，輸入密語即可。
 - 在手機開同一個網址、輸入同一組密語，就會看到同一份資料。
 
 ---
